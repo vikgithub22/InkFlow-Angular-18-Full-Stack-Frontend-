@@ -1,0 +1,89 @@
+.sidebar {
+    width: 240px;
+    height: 100%;
+    background: #0f172a;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    transition: background 0.3s ease;
+    overflow: hidden;
+}
+
+/* Logo */
+.logo {
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2.5rem;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.logo-text {
+    letter-spacing: 0.5px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+/* Active Route */
+nav a.active {
+    background: #1e293b;
+    color: white;
+}
+
+/* Icons */
+.icon {
+    font-size: 1.2rem;
+    min-width: 22px;
+    text-align: center;
+}
+
+/* Label */
+.label {
+    white-space: nowrap;
+}
+
+/* Collapse Button */
+.collapse-btn {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.collapse-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,55 @@
+<div class="sidebar" #sidebar>
+
+  <!-- Logo -->
+  <div class="logo">
+    <span class="logo-icon"><span class="pi pi-user"></span></span>
+    <span class="logo-text" *ngIf="!collapsed">{{ UserName }}</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+
+    <a 
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [attr.title]="collapsed ? 'Dashboard' : null">
+
+      <span class="icon">🏠</span>
+      <span class="label" *ngIf="!collapsed">Dashboard</span>
+    </a>
+
+    <a 
+      routerLink="/notes"
+      routerLinkActive="active"
+      [attr.title]="collapsed ? 'All Notes' : null">
+
+      <span class="icon">📝</span>
+      <span class="label" *ngIf="!collapsed">All Notes</span>
+    </a>
+
+    <a 
+      routerLink="/categories"
+      routerLinkActive="active"
+      [attr.title]="collapsed ? 'Categories' : null">
+
+      <span class="icon">📂</span>
+      <span class="label" *ngIf="!collapsed">Categories</span>
+    </a>
+
+    <a 
+      routerLink="/settings"
+      routerLinkActive="active"
+      [attr.title]="collapsed ? 'Settings' : null">
+
+      <span class="icon">⚙️</span>
+      <span class="label" *ngIf="!collapsed">Settings</span>
+    </a>
+
+  </nav>
+
+  <!-- Collapse Button -->
+  <button class="collapse-btn" (click)="toggleSidebar()">
+    {{ collapsed ? '➡' : '⬅' }}
+  </button>
+
+</div>

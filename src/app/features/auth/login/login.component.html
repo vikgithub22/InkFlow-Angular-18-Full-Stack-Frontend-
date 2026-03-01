@@ -1,0 +1,66 @@
+<div class="auth-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <div class="left-content">
+      <h1>InkFlow</h1>
+      <p class="tagline">
+        Capture your thoughts.  
+        Organize your ideas.  
+        Publish your story.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          ✍️ Minimal Writing Experience
+        </div>
+        <div class="feature">
+          🗂 Organize Notes & Blogs
+        </div>
+        <div class="feature">
+          ☁️ Secure Cloud Sync
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-card" #card>
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to continue writing</p>
+
+      <form (ngSubmit)="onSubmit()" [formGroup]="loginForm">
+
+        <div class="form-group">
+          <input 
+            type="email" 
+            formControlName="email" 
+            placeholder="Email address" 
+          />
+        </div>
+
+        <div class="form-group">
+          <input 
+            type="password" 
+            formControlName="password" 
+            placeholder="Password" 
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Sign In
+        </button>
+
+      </form>
+
+      <p class="link-text">
+        Don’t have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>

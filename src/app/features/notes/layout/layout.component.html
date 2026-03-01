@@ -1,0 +1,22 @@
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <app-sidebar
+    [collapsed]="collapsed"
+    (toggle)="toggleSidebar()">
+  </app-sidebar>
+
+  <!-- Main Section -->
+  <div class="main-section">
+
+    <app-topbar
+      (toggleSidebar)="toggleSidebar()">
+    </app-topbar>
+
+    <div class="content-area" #content>
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

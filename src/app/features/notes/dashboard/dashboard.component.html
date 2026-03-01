@@ -1,0 +1,84 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="notes-container">
+  <div class="header-section">
+    <h2>My Notes</h2>
+    <p-button label="New Note" icon="pi pi-plus" severity="primary" (onClick)="openNew()" />
+  </div>
+
+  <div class="notes-grid">
+    @for (note of notes$ | async; track note._id) {
+    <p-card [style]="{ width: '100%' }" styleClass="h-full flex flex-column">
+
+      <ng-template pTemplate="title">
+        <div class="note-title">{{ note.title }}</div>
+      </ng-template>
+
+      <ng-template pTemplate="subtitle">
+        <div class="note-date">
+          <i class="pi pi-clock text-sm"></i>
+          {{ note.updatedAt | date:'mediumDate' }}
+        </div>
+      </ng-template>
+
+      <p class="note-description">{{ note.description }}</p>
+
+      <ng-template pTemplate="footer">
+        <div class="footer-content">
+          <div class="tags-container">
+            @for (category of note.categories; track category) {
+            <p-tag [value]="category" severity="secondary" [rounded]="true" />
+            }
+          </div>
+
+          <div class="actions-container">
+            <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" severity="info" (onClick)="openEdit(note)" />
+            
+            <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger"
+              (onClick)="confirmDelete(note)" />
+            
+
+          </div>
+        </div>
+      </ng-template>
+    </p-card>
+    } @empty {
+    <div class="empty-state">
+      <i class="pi pi-folder-open empty-icon"></i>
+      <p>No notes found. Create your first one!</p>
+    </div>
+    }
+  </div>
+</div>
+
+<p-dialog [(visible)]="noteDialog" [header]="isEditMode ? 'Edit Note' : 'Create Note'" [modal]="true"
+  [style]="{ width: '450px' }" class="p-fluid">
+
+  <form [formGroup]="noteForm" class="form-container">
+
+    <div class="field">
+      <label for="title" class="font-semibold">Title</label>
+      <input pInputText id="title" formControlName="title" placeholder="Enter note title" />
+    </div>
+
+    <div class="field">
+      <label for="description" class="font-semibold">Description</label>
+      <textarea class="text-area"  id="description" formControlName="description" rows="5"
+        placeholder="Write your note here..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="categories" class="font-semibold">Categories</label>
+      <input pInputText id="categories" formControlName="categories" placeholder="e.g. backend, auth, personal"
+        class="w-full" />
+      <small class="text-color-secondary block mt-1">Separate multiple categories with a comma.</small>
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cancel" icon="pi pi-times" [text]="true" severity="secondary" (onClick)="hideDialog()" />
+    <p-button label="Save" icon="pi pi-check" (onClick)="saveNote()" [disabled]="noteForm.invalid" />
+  </ng-template>
+</p-dialog>

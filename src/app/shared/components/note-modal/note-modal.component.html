@@ -1,0 +1,23 @@
+<p-dialog [modal]="true" [style]="{ width: '25rem' }">
+
+
+  <h3>{{ existingNote ? 'Edit Note' : 'Create Note' }}</h3>
+
+  <form (ngSubmit)="submit()">
+
+    <input type="text" placeholder="Title" formControlName="title" />
+
+    <textarea placeholder="Description" formControlName="description"></textarea>
+
+    <input type="text" placeholder="Categories (comma separated)" formControlName="categories" />
+
+    <div class="actions">
+      <button type="button" (click)="closeModal()">Cancel</button>
+      <button type="submit" class="primary">
+        {{ existingNote ? 'Update' : 'Create' }}
+      </button>
+    </div>
+
+  </form>
+
+</p-dialog>

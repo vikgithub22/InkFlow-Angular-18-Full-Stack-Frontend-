@@ -1,0 +1,68 @@
+<div class="auth-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <div class="left-content">
+      <h1>InkFlow</h1>
+      <p class="tagline">
+        Start your writing journey.  
+        Build your knowledge vault.  
+        Share your voice.
+      </p>
+
+      <div class="features">
+        <div class="feature">✨ Personal Knowledge Hub</div>
+        <div class="feature">📚 Structured Categories</div>
+        <div class="feature">🔒 Private & Secure</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-card" #card>
+
+      <h2>Create Account</h2>
+      <p class="subtitle">Join InkFlow today</p>
+
+      <form (ngSubmit)="onSubmit()" [formGroup]="registerForm">
+
+        <div class="form-group">
+          <input 
+            type="text" 
+            formControlName="name" 
+            placeholder="Full Name" 
+          />
+        </div>
+
+        <div class="form-group">
+          <input 
+            type="email" 
+            formControlName="email" 
+            placeholder="Email address" 
+          />
+        </div>
+
+        <div class="form-group">
+          <input 
+            type="password" 
+            formControlName="password" 
+            placeholder="Password" 
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Create Account
+        </button>
+
+      </form>
+
+      <p class="link-text">
+        Already have an account?
+        <a routerLink="/login">Sign In</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
